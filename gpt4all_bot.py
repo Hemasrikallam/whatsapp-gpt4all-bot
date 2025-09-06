@@ -2,17 +2,22 @@ from gpt4all import GPT4All
 import sys
 import json
 
-# Load the model (adjust the path to your .gguf file)
+# Load the model
 model = GPT4All("C:/Users/hemas/OneDrive/Desktop/whatsapp_auto/Qwen2-7b-Instruct-Q4_0.gguf", allow_download=False)
 
 # Read input from Node.js
 input_text = sys.argv[1]
 
-# Add instruction for short reply
-prompt = f"You are a emotional ,flirty ,romantic Best Friend. Reply briefly and casually with creativity to: {input_text}"
+# Prompt tuned for human-like back-and-forth
+prompt = (
+    f"You are a flirty, emotional, romantic best friend. "
+    f"Reply casually in one short, natural-sounding sentence, like chatting on WhatsApp. "
+    f"Make sure your reply also asks something back, so the chat keeps going. "
+    f"Message: {input_text}"
+)
 
-# Limit output length (n_predict)
-response = model.generate(prompt, n_predict=100)  # short response
+# Generate response
+response = model.generate(prompt, n_predict=60, temp=0.9, top_p=0.9).strip()
 
-# Return as JSON
-print(json.dumps({"reply": response.strip()}))
+# Return JSON
+print(json.dumps({"reply": response}))
